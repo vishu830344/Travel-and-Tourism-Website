@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore India | Chatbot</title>
+  <link rel="stylesheet" href="robo.css">
+</head>
+<body>
+  <header>
+    <h1>Explore India</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="nainital.html">Destinations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="text-align:center;margin-top:40px;">Welcome to Explore India</h2>
+    <p style="text-align:center;">Your travel companion chatbot is ready to assist you!</p>
+  </main>
+
+  <!-- Floating Chatbot -->
+  <div class="chatbot-wrapper">
+    <div class="chat-icon" id="chat-icon">💬</div>
+
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <span>Explore India Assistant</span>
+        <button id="close-chat">✕</button>
+      </div>
+
+      <div class="chat-body" id="chat-body">
+        <div class="bot-message">👋 Hello! I’m your Explore India assistant. How can I help you today?</div>
+      </div>
+
+      <div class="chat-footer">
+        <input type="text" id="user-input" placeholder="Type a message...">
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Explore India | Your Travel Companion</p>
+  </footer>
+
+  <script>
+    const responses = {
+      "hello": "Hello there! How can I help you plan your next trip?",
+      "hi": "Hi! Looking for travel ideas?",
+      "destinations": "We offer amazing destinations like Nainital, Manali, Kerala, and Ladakh!",
+      "nainital": "Nainital is a beautiful hill station known for its lakes and mountain views.",
+      "packages": "We offer affordable packages starting from ₹2000 to ₹5000 for popular locations.",
+      "contact": "You can contact us anytime at info@exploreindia.com",
+      "thanks": "You're welcome! Have a great journey ahead 🌍",
+      "bye": "Goodbye! Hope to see you soon 😊"
+    };
+
+    const chatIcon = document.getElementById("chat-icon");
+    const chatWindow = document.getElementById("chat-window");
+    const closeChat = document.getElementById("close-chat");
+    const chatBody = document.getElementById("chat-body");
+    const input = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    chatIcon.addEventListener("click", () => {
+      chatWindow.style.display = "flex";
+      chatIcon.style.display = "none";
+    });
+
+    closeChat.addEventListener("click", () => {
+      chatWindow.style.display = "none";
+      chatIcon.style.display = "block";
+    });
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function sendMessage() {
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      const userMsg = document.createElement("div");
+      userMsg.className = "user-message";
+      userMsg.textContent = userText;
+      chatBody.appendChild(userMsg);
+
+      input.value = "";
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      setTimeout(() => {
+        const botMsg = document.createElement("div");
+        botMsg.className = "bot-message";
+        const lower = userText.toLowerCase();
+        botMsg.textContent = responses[lower] || "Sorry, I didn't understand that. Try asking about destinations, packages, or contact.";
+        chatBody.appendChild(botMsg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 600);
+    }
+  </script>
+</body>
+</html>

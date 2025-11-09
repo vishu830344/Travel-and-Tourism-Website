@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup | Explore India</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Explore India</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </nav>
+
+  <section class="auth-container">
+    <div class="auth-box">
+
+      <input type="radio" name="tab" id="loginTab" checked>
+      <input type="radio" name="tab" id="signupTab">
+
+      <div class="tabs">
+        <label for="loginTab" class="tab">Login</label>
+        <label for="signupTab" class="tab">Signup</label>
+      </div>
+
+      <div class="form-container">
+        <form class="form login-form">
+          <h2>Welcome Back</h2>
+          <p>Login to continue your journey 🌍</p>
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <button type="submit" class="btn">Login</button>
+        </form>
+
+        <form class="form signup-form">
+          <h2>Create Account</h2>
+          <p>Join TravelVista and start exploring ✈️</p>
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <input type="password" placeholder="Confirm Password" required>
+          <button type="submit" class="btn">Signup</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 TravelVista | Designed with ❤️ for travelers</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,300 @@
+/* ===== GENERAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE STYLES ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background: #f7faff;
+  line-height: 1.6;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: linear-gradient(90deg, #6fc6dc, #5c9fec);
+  color: white;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffde59;
+}
+
+/* ===== HERO SLIDER ===== */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  margin-top: 70px;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.slides {
+  width: 300%;
+  height: 100%;
+  display: flex;
+  transition: all 0.8s ease;
+}
+
+.slide {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.s1 { background-image: url('https://www.tripstorz.com/_astro/houses-surrounded-by-green-trees-in-manali-during-daytime.DAktkgeM_90jep.jpg'); }
+.s2 { background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/rohtang-pass-manali-himachal-pradesh-1-attr-hero?qlt=82&ts=1726730701545'); }
+.s3 { background-image: url('https://www.naturetravelagency.com/uploads/1703234831best%20time%20to%20visit%20Manali%20for%20snowfall.jpg'); }
+
+#s1:checked ~ .slides { margin-left: 0; }
+#s2:checked ~ .slides { margin-left: -100%; }
+#s3:checked ~ .slides { margin-left: -200%; }
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  text-shadow: 2px 2px 5px #000;
+}
+
+.overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.navigation {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.bar {
+  width: 15px;
+  height: 15px;
+  border: 2px solid white;
+  border-radius: 50%;
+  margin: 0 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bar:hover {
+  background: #ffde59;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  background: #ffde59;
+  color: #000;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #ffd633;
+  transform: scale(1.05);
+}
+
+/* ===== DESTINATIONS ===== */
+.destinations {
+  padding: 5rem 2rem;
+  background: #eaf4ff;
+  text-align: center;
+}
+
+.destinations h2 {
+  color: #004aad;
+  margin-bottom: 2rem;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  color: #004aad;
+  margin: 1rem 0 0.5rem;
+}
+
+.card p {
+  padding: 0 1rem 0.5rem;
+  color: #444;
+}
+
+.price {
+  font-weight: bold;
+  color: #0073e6;
+  padding-bottom: 1rem;
+}
+
+/* ===== ABOUT / CONTACT ===== */
+.about, .contact {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.about {
+  background: #b3dbf1;
+}
+
+.about h2 {
+  color: #004aad;
+}
+
+.contact {
+  background: linear-gradient(90deg, #6fc6dc, #5c9fec);
+  color: white;
+}
+
+.contact h2 {
+  margin-bottom: 25px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #07b4e4;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  padding: 16px;
+}
+.testimonials p {
+  font-style: italic;
+  font-size: 16px;
+  background-color: #bdd8df;
+  
+}
+/* Floating Map Bubble */
+.map-wrapper {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 999;
+  font-family: 'Poppins', sans-serif;
+}
+
+.map-icon {
+  background: #004aad;
+  color: white;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.map-icon:hover {
+  background: #0073e6;
+}
+
+/* Map Popup Window */
+.map-window {
+  display: none;
+  position: fixed;
+  bottom: 170px;
+  right: 25px;
+  width: 350px;
+  height: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.map-header {
+  background: #004aad;
+  color: white;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.map-body {
+  width: 100%;
+  height: 100%;
+}
+
+#close-map {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}

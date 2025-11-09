@@ -1,0 +1,65 @@
+body {
+font-family: Arial, sans-serif;
+background: #f5f7fa;
+margin: 0;
+padding: 0;
+}
+
+header {
+background-color: #004aad;
+color: white;
+text-align: center;
+padding: 15px 0;
+}
+
+.bookings-container {
+max-width: 900px;
+margin: 40px auto;
+padding: 0 20px;
+}
+
+.no-bookings {
+text-align: center;
+color: #555;
+font-size: 18px;
+margin-top: 50px;
+}
+
+.booking-card {
+display: flex;
+background: white;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+margin-bottom: 20px;
+overflow: hidden;
+}
+
+.booking-img {
+width: 200px;
+height: 150px;
+object-fit: cover;
+}
+
+.booking-info {
+padding: 15px;
+flex: 1;
+}
+
+.booking-info h3 {
+color: #004aad;
+margin: 0 0 8px;
+}
+
+.cancel-btn {
+background: #e63946;
+color: white;
+border: none;
+padding: 8px 14px;
+border-radius: 4px;
+cursor: pointer;
+margin-top: 10px;
+}
+
+.cancel-btn:hover {
+background: #c71c2b;
+}

@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f5faff;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #9dd5ed;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  padding: 15px 0;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 16px;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+}
+
+/* Main Content */
+main {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+main h2 {
+  color: #004aad;
+  margin-bottom: 10px;
+}
+
+main p {
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Form */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0066d6;
+}
+
+/* Footer */
+footer {
+  background-color: #7cb7e6;
+  color: rgb(10, 9, 9);
+  text-align: center;
+  padding: 90px 0;
+  margin-top: 40px;
+}

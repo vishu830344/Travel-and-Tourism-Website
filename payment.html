@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Page - Nainital Travel</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <header>
+    <h2>Complete Your Booking</h2>
+  </header>
+
+  <main class="payment-container">
+    <form class="payment-form" id="payment-form">
+      <h3>Payment Details</h3>
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+      <label for="package">Selected Package</label>
+      <select id="package" required>
+        <option value="">-- Select Package --</option>
+        <option>Nainital Lake Tour - ₹3,999</option>
+        <option>Adventure Package - ₹5,499</option>
+        <option>Luxury Stay Package - ₹7,999</option>
+      </select>
+
+      <label for="card">Card Number</label>
+      <input type="text" id="card" placeholder="1111-2222-3333-4444" maxlength="19" required>
+
+      <div class="row">
+        <div>
+          <label for="expiry">Expiry Date</label>
+          <input type="month" id="expiry" required>
+        </div>
+        <div>
+          <label for="cvv">CVV</label>
+          <input type="password" id="cvv" maxlength="3" placeholder="123" required>
+        </div>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay Now</button>
+    </form>
+
+    <div class="success-msg" id="success-msg">
+      <h3>✅ Payment Successful!</h3>
+      <p>Thank you for booking with us.</p>
+      <a href="nainital.html" class="back-link">← Back to Packages</a>
+    </div>
+  </main>
+
+<script>
+  const form = document.getElementById("payment-form");
+  const successMsg = document.getElementById("success-msg");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const packageName = document.getElementById("package").value;
+    const date = new Date().toLocaleDateString();
+    let price = "0";
+    let image = "https://source.unsplash.com/400x300/?travel,nainital";
+
+    if (packageName.includes("Lake")) price = "3999";
+    else if (packageName.includes("Adventure")) price = "5499";
+    else if (packageName.includes("Luxury")) price = "7999";
+
+    const booking = { name, email, package: packageName, price, date, image };
+
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    bookings.push(booking);
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    // Redirect to My Bookings page
+    window.location.href = "mybookings.html";
+  });
+</script>
+
+</body>
+</html>
